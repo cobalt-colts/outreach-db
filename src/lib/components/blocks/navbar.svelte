@@ -20,6 +20,8 @@
     <div class="flex flex-row items-start justify-start gap-5 align-middle">
         <a href="/" class="font-bold text-xl">Outreach DB</a>
         <a class="self-center text-md" href="/map">Map</a>
+        <a class="self-center text-md" href="/playbooks">Playbooks</a>
+        <a class="self-center text-md" href="/about">About</a>
         {#if me?.permission_level === 0}
             <a class="self-center text-md" href="/admin">Admin</a>
         {/if}

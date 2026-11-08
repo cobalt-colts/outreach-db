@@ -28,7 +28,7 @@
 <main>
     <div class="mx-auto my-5 flex max-w-4xl flex-col items-center justify-center gap-5">
         <p class="text-center mt-12 mb-4text-sm font-extrabold uppercase tracking- [.16em] text-yellow-600">
-            This year's theme:  Buzzing with Bees
+            This year's theme:  BioBuzz
         </p>
         <h1 class="mt-0 mb-0 whitespace-nowrap text-center text-5xl font-bold">
             Browse Outreach Opportunities
