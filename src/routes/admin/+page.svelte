@@ -1,6 +1,6 @@
 <script lang="ts">
     import {onMount} from "svelte";
-    import {clearAuthToken, getAuthToken, getPermissionLevel} from "$lib/auth.svelte";
+    import {ADMIN_PERMISSION_LEVEL, clearAuthToken, getAuthToken, getPermissionLevel} from "$lib/auth.svelte";
     import { goto } from "$app/navigation";
     import Eventcreatedialog from "$lib/components/blocks/eventcreatedialog.svelte";
     import Button from "$lib/components/ui/button.svelte";
@@ -15,7 +15,7 @@
         }
 
         try {
-            if (await getPermissionLevel() !== 0) {
+            if (await getPermissionLevel() !== ADMIN_PERMISSION_LEVEL) {
                 await goto("/", {replaceState: true});
                 return;
             }

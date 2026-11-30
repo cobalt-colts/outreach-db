@@ -6,7 +6,7 @@ from sqlmodel import Session, SQLModel
 
 from app.auth import get_auth_payload
 from app.database import get_events, get_session, create_event, get_event
-from app.models import OrganizationAPI
+from app.models import ADMIN_PERMISSION_LEVEL, OrganizationAPI
 
 events = APIRouter(prefix="/events", tags=["events"])
 
@@ -38,8 +38,7 @@ async def _api_events_create(
         session: Session = Depends(get_session),
         payload: dict[str, Any] = Depends(get_auth_payload)
 ):
-    perms = payload.get('permissions')
-    if perms != 0:
+    if payload["permissions"] != ADMIN_PERMISSION_LEVEL:
         raise HTTPException(status_code=403, detail="Unauthorized to create events.")
 
     if not body.link.startswith(("https://", "http://")):

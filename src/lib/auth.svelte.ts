@@ -2,6 +2,8 @@ let authToken = $state<string | null>(
     typeof window === "undefined" ? null : localStorage.getItem("authToken")
 );
 
+export const ADMIN_PERMISSION_LEVEL = 1;
+
 export type CurrentUser = {
     id: number;
     email: string;

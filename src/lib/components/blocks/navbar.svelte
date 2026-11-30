@@ -1,7 +1,7 @@
 <script lang="ts">
     import { onMount } from "svelte";
 
-    import {getAuthToken, getMe, logOut, type CurrentUser} from "$lib/auth.svelte";
+    import {ADMIN_PERMISSION_LEVEL, getAuthToken, getMe, logOut, type CurrentUser} from "$lib/auth.svelte";
 
     let me = $state<CurrentUser | null>(null);
 
@@ -22,7 +22,7 @@
         <a class="self-center text-md" href="/map">Map</a>
         <a class="self-center text-md" href="/playbooks">Playbooks</a>
         <a class="self-center text-md" href="/about">About</a>
-        {#if me?.permission_level === 0}
+        {#if me?.permission_level === ADMIN_PERMISSION_LEVEL}
             <a class="self-center text-md" href="/admin">Admin</a>
         {/if}
     </div>

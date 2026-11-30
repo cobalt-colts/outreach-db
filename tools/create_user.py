@@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from app.database import engine, init_db
-from app.models import User
+from app.models import ADMIN_PERMISSION_LEVEL, User
 
 
 def main() -> None:
@@ -31,9 +31,9 @@ def main() -> None:
 
     is_admin = input("Is admin (y/n): ").strip().lower()
     if is_admin == "y":
-        permission_level = 0
+        permission_level = ADMIN_PERMISSION_LEVEL
     elif is_admin == "n":
-        permission_level = 1
+        permission_level = 0
     else:
         print("Please enter y or n")
         return

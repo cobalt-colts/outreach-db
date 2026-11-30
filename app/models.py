@@ -4,6 +4,9 @@ from sqlalchemy import CheckConstraint, UniqueConstraint
 from sqlmodel import Field, SQLModel
 
 
+ADMIN_PERMISSION_LEVEL = 1
+
+
 class LoginModel(SQLModel):
     email: str = Field(min_length=3, max_length=320)
     password: str = Field(min_length=1, max_length=1024)
