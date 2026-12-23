@@ -6,14 +6,21 @@ Outreach DB is a full-featured platform to connect FIRST teams and nonprofits wi
 
 ## Development
 
-Install JavaScript and Python dependencies, then start both development
-servers:
+Install JavaScript and Python dependencies, create the local login
+(JWT) keypair, then start both development servers:
 
 ```sh
 bun install
 uv sync
+./generatekeypair.sh
 bun run dev
 ```
+
+`./generatekeypair.sh` only needs to run once. It writes
+`~/.ssh/id_rsa_jwt` and `~/.ssh/id_rsa_jwt.pub`. Without them, the API
+fails to start, and the site shows `ECONNREFUSED 127.0.0.1:8000`
+errors. (On Windows, run it in Git Bash or WSL.) The Docker image
+creates its own keys, so production doesn't need this step.
 
 ## Building for Production
 
