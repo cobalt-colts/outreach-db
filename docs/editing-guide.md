@@ -177,7 +177,7 @@ The PR updates by itself, so don't open a new one.
    docker compose up -d
    ```
    Run these in the server's copy of the repo (where `compose.yaml` is). Data is safe across updates: the database and login keys live in a Docker volume (`outreach-data`), not in the package.
-3. **Right now there is no live server.** The repo is ready to deploy, but the hosting, domain and HTTPS setup aren't done yet. See `docs/launch-checklist.md`. Until then, "merged" means "in the next version," not "live."
+3. **The test site is live at https://outreach.ftc6547.org.** A merged change appears there only after whoever runs the server runs the two commands above. "Merged" means "in the next version." Once they've updated the server, open the page you changed, reload it (Shift+Reload clears the cached copy), and check your edit. What's left before the real launch is in `docs/launch-checklist.md`.
 
 After a merge, tidy up your computer:
 
